@@ -41,6 +41,7 @@ gsap.registerPlugin(useGSAP);
 
 const MAX_VISIBLE_MEMBERS = 10;
 const MAX_VISIBLE_MEMBERS_MOBILE = 4;
+const MAX_VISIBLE_MEMBERS_DESKTOP = 16;
 const MAX_STACKED_AVATARS = 5;
 const MAX_TOP_GAMES = 3;
 
@@ -160,11 +161,14 @@ export default function DashboardPage() {
     (a, b) => Number(b.online) - Number(a.online),
   );
   const isMobile = useMediaQuery("(max-width: 639px)");
+  // Ab lg füllt die Liste die Höhe der Statistik-Kacheln und scrollt nur,
+  // wenn mehr Mitglieder da sind, als hineinpassen
+  const isDesktop = useMediaQuery("(min-width: 1024px)");
   const maxVisibleMembers = isMobile
     ? MAX_VISIBLE_MEMBERS_MOBILE
     : MAX_VISIBLE_MEMBERS;
   const memberListRef = useLimitVisibleItems(
-    maxVisibleMembers,
+    isDesktop ? Number.POSITIVE_INFINITY : maxVisibleMembers,
     serverMembers?.length ?? 0,
   );
 
@@ -367,7 +371,12 @@ export default function DashboardPage() {
             </StatCard>
           </dl>
 
-          <div className={cn(SURFACE, "flex min-w-0 flex-col overflow-hidden")}>
+          <div
+            className={cn(
+              SURFACE,
+              "flex min-w-0 flex-col overflow-hidden lg:h-0 lg:min-h-full",
+            )}
+          >
             <div className="flex min-h-13 items-center justify-between gap-4 px-4 pt-2">
               <h3 className="text-headline font-semibold">Mitglieder</h3>
               <Ghost
@@ -382,12 +391,14 @@ export default function DashboardPage() {
             </div>
             <div
               ref={memberListRef}
-              className="grid w-full grid-cols-1 gap-x-6 overflow-y-auto overscroll-contain px-4 pb-1 sm:grid-cols-2"
+              className="grid min-h-0 w-full flex-1 auto-rows-min grid-cols-1 gap-x-6 overflow-y-auto overscroll-contain px-4 pb-1 sm:grid-cols-2"
             >
               <Ghost
                 name="discord-server-members"
                 isLoading={isDiscordServerMembersLoading}
-                count={maxVisibleMembers}
+                count={
+                  isDesktop ? MAX_VISIBLE_MEMBERS_DESKTOP : maxVisibleMembers
+                }
               >
                 {serverMembers?.map((member) => (
                   <MemberCard member={member} key={member.id} />
