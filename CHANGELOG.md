@@ -8,6 +8,15 @@ and this project adheres to
 
 ## [Unreleased]
 
+## [1.7.3] - 2026-11-28
+
+### Fixed
+
+- Bonsai FM plays songs on the server again. yt-cipher is updated to a
+  version that can read the new YouTube player script, the old one failed
+  with "a.addOnDisposeCallback is not a function", so every song was
+  skipped. ([#59])
+
 ## [1.7.2] - 2026-11-28
 
 ### Changed
@@ -272,7 +281,8 @@ and this project adheres to
   Instant Gaming prices, the music player with Lavalink and the slash
   commands `/ping` and `/link`.
 
-[Unreleased]: https://github.com/justintischendorf/Bonsai-Bot/compare/v1.7.2...HEAD
+[Unreleased]: https://github.com/justintischendorf/Bonsai-Bot/compare/v1.7.3...HEAD
+[1.7.3]: https://github.com/justintischendorf/Bonsai-Bot/compare/v1.7.2...v1.7.3
 [1.7.2]: https://github.com/justintischendorf/Bonsai-Bot/compare/v1.7.1...v1.7.2
 [1.7.1]: https://github.com/justintischendorf/Bonsai-Bot/compare/v1.7.0...v1.7.1
 [1.7.0]: https://github.com/justintischendorf/Bonsai-Bot/compare/v1.6.0...v1.7.0
@@ -322,3 +332,4 @@ and this project adheres to
 [#53]: https://github.com/justintischendorf/Bonsai-Bot/pull/53
 [#54]: https://github.com/justintischendorf/Bonsai-Bot/pull/54
 [#56]: https://github.com/justintischendorf/Bonsai-Bot/pull/56
+[#59]: https://github.com/justintischendorf/Bonsai-Bot/pull/59
