@@ -1,9 +1,8 @@
 "use client";
 
 import { Ghost } from "ghostlyjs";
-import { Gamepad2 } from "lucide-react";
 
-import { Divider, PageHeader } from "@/components/decor";
+import { Emphasis, PageHeader } from "@/components/decor";
 import { WishlistEmptyCard } from "@/components/wishlist-empty-card";
 import WishlistItemCard from "@/components/wishlist-item-card";
 import { WishlistItemDialog } from "@/components/wishlist-item-dialog";
@@ -17,25 +16,15 @@ export default function Wishlist() {
   const wishlistItems = wishlistResponse?.data?.server;
 
   return (
-    <div className="flex flex-col gap-8 px-4 sm:px-8 xl:px-20">
-      <PageHeader
-        eyebrow="Spiele"
-        title="Wunschliste"
-        Icon={Gamepad2}
-        actions={<WishlistItemDialog />}
-      >
+    <div className="flex flex-col gap-8">
+      <PageHeader title="Wunschliste" actions={<WishlistItemDialog />}>
         Hier findest du alle Spiele, die auf deiner Wunschliste stehen. Füge
-        neue hinzu, indem du den Link von{" "}
-        <span className="text-bonsai-leaf-light text-bold">Steam</span>,{" "}
-        <span className="text-bonsai-leaf-light text-bold">Instant Gaming</span>{" "}
-        oder dem{" "}
-        <span className="text-bonsai-leaf-light text-bold">
-          PlayStation Store
-        </span>{" "}
-        angibst, oder entferne Spiele, die du nicht mehr brauchst.
+        neue hinzu, indem du den Link von <Emphasis>Steam</Emphasis>,{" "}
+        <Emphasis>Instant Gaming</Emphasis> oder dem{" "}
+        <Emphasis>PlayStation Store</Emphasis> angibst, oder entferne Spiele,
+        die du nicht mehr brauchst.
       </PageHeader>
-      <Divider />
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         <Ghost name="wishlist-items" isLoading={isWishlistLoading} count={8}>
           {wishlistItems?.map((item, index) => (
             <WishlistItemCard
@@ -47,7 +36,7 @@ export default function Wishlist() {
         </Ghost>
       </div>
       {wishlistItems?.length === 0 && !isWishlistLoading && (
-        <div className="flex flex-col items-center justify-center gap-4 py-20">
+        <div className="flex flex-col items-center justify-center gap-4 py-12">
           <WishlistEmptyCard />
         </div>
       )}

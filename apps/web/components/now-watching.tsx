@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { useWatchQueue } from "@/hooks/use-watch-queue";
+import { SURFACE } from "@/lib/styles";
 import { cn } from "@/lib/utils";
 
 export default function NowWatching({
@@ -20,8 +21,10 @@ export default function NowWatching({
   return (
     <article
       className={cn(
-        "relative flex w-full items-center gap-3 rounded-xl border p-3 sm:w-1/2 lg:w-1/4",
-        href && "hover:border-bonsai-leaf-light",
+        SURFACE,
+        "relative flex w-full min-w-0 items-center gap-3 p-3 pr-4 transition-colors",
+        href &&
+          "has-[a:hover]:bg-surface-raised has-[a:focus-visible]:ring-4 has-[a:focus-visible]:ring-tint/40",
         className,
       )}
     >
@@ -29,13 +32,13 @@ export default function NowWatching({
         <Link
           href={href}
           aria-label="Zu Bonsai Watch"
-          className="absolute inset-0 rounded-xl"
+          className="absolute inset-0 rounded-3xl outline-none"
         />
       )}
       <div
         role="img"
         aria-label={`Vorschaubild von ${video.title}`}
-        className="relative aspect-video h-13 shrink-0 overflow-hidden rounded-md bg-muted"
+        className="relative aspect-video h-13 shrink-0 overflow-hidden rounded-lg bg-fill-tertiary"
       >
         <Image
           src={video.thumbnailUrl}
@@ -46,11 +49,13 @@ export default function NowWatching({
         />
       </div>
       <div className="flex min-w-0 flex-1 flex-col justify-center">
-        <p className="text-xs text-muted-foreground">
+        <p className="text-footnote font-medium text-tint">
           {playback.paused ? "Pausiert" : "Wird gerade geschaut"}
         </p>
-        <h2 className="truncate text-sm font-semibold">{video.title}</h2>
-        <p className="truncate text-xs font-medium text-muted-foreground">
+        <h2 className="truncate text-subheadline font-semibold">
+          {video.title}
+        </h2>
+        <p className="truncate text-footnote text-label-secondary">
           {video.channel}
         </p>
       </div>

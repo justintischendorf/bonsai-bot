@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 
 import { musicQueueQueryKey, useMusicQueue } from "@/hooks/use-music-queue";
 import { apiClient } from "@/lib/api-client";
-import { OUTLINE_BUTTON, PLACEHOLDER } from "@/lib/styles";
+import { PLACEHOLDER } from "@/lib/styles";
 import { cn } from "@/lib/utils";
 
 import LoadingSpinner from "./loading-spinner";
@@ -14,8 +14,6 @@ import SongCover from "./song-cover";
 import { Button } from "./ui/button";
 import { Progress } from "./ui/progress";
 import { toast } from "./ui/toast";
-
-const buttonStyles = cn(OUTLINE_BUTTON, "flex-1 sm:flex-none");
 
 export default function BonsaiFMPlayer({ className }: { className?: string }) {
   const queryClient = useQueryClient();
@@ -110,81 +108,78 @@ export default function BonsaiFMPlayer({ className }: { className?: string }) {
     <Ghost name="bonsai-fm-player" isLoading={isMusicQueueLoading}>
       <section
         className={cn(
-          "flex min-w-0 flex-1 flex-col gap-4 self-start max-sm:w-full sm:gap-6",
+          "flex w-full min-w-0 flex-col items-center gap-6",
           className,
         )}
       >
         <SongCover
           artworkUrl={song?.artworkUrl}
           label={song ? `Cover von ${song.title}` : "Kein Song aktiv"}
-          sizes="(min-width: 1024px) 288px, (min-width: 640px) 224px, 128px"
+          sizes="(min-width: 1024px) 288px, 240px"
           loading="eager"
           className={cn(
             PLACEHOLDER,
-            "size-32 self-center rounded-2xl shadow-[0_20px_60px_-20px_#4ade8040] sm:size-56 lg:size-72",
+            "aspect-square w-full max-w-60 rounded-2xl shadow-[0_12px_40px_-12px_rgb(0_0_0/0.45)] lg:max-w-72",
           )}
-          iconClassName="size-10 text-bonsai-leaf-light"
+          iconClassName="size-14"
         />
-        <div className="flex min-w-0 flex-1 flex-col gap-3">
+        <div className="flex w-full min-w-0 flex-col gap-5">
           <div className="min-w-0 text-center">
-            <p className="text-xs text-muted-foreground">{getStatusText()}</p>
-            <h2 className="truncate text-xl font-semibold lg:text-3xl">
+            <p className="text-footnote font-medium text-label-secondary">
+              {getStatusText()}
+            </p>
+            <h2 className="truncate text-title-3 font-semibold">
               {song?.title ?? "Kein Song"}
             </h2>
-            <p className="truncate text-sm font-medium text-muted-foreground">
+            <p className="truncate text-subheadline text-label-secondary">
               {song?.artist ?? "Füge Songs zur Warteschlange hinzu"}
             </p>
           </div>
-          <div className="flex flex-col gap-1">
+          <div className="flex flex-col gap-1.5">
             <Progress
               aria-label="Songfortschritt"
               locale="de-DE"
               value={
                 song && song.duration > 0 ? (elapsed / song.duration) * 100 : 0
               }
-              className="**:data-[slot=progress-indicator]:bg-bonsai-leaf-light"
             />
-            <div className="flex justify-between text-xs font-medium text-muted-foreground tabular-nums">
+            <div className="flex justify-between text-caption-1 font-medium text-label-secondary tabular-nums">
               <span>{formatDuration(elapsed)}</span>
               <span>{formatDuration(song?.duration ?? 0)}</span>
             </div>
           </div>
-          <div className="flex justify-center gap-2">
+          <div className="flex items-center justify-center gap-4">
+            <span aria-hidden className="size-12" />
             <Button
-              className={buttonStyles}
-              variant="outline"
+              size="icon-lg"
               type="button"
+              aria-label={isPlaying ? "Pause" : "Abspielen"}
+              title={isPlaying ? "Pause" : "Abspielen"}
               disabled={isTogglingPlayback || !isConnected}
               onClick={handleTogglePlayback}
             >
               {isTogglingPlayback ? (
                 <LoadingSpinner />
               ) : isPlaying ? (
-                <>
-                  <Pause />
-                  Pause
-                </>
+                <Pause className="fill-current" />
               ) : (
-                <>
-                  <Play />
-                  Abspielen
-                </>
+                <Play className="translate-x-px fill-current" />
               )}
             </Button>
             <Button
-              className={buttonStyles}
-              variant="outline"
+              className="size-12"
+              variant="secondary"
+              size="icon"
               type="button"
+              aria-label="Überspringen"
+              title="Überspringen"
               disabled={isSkippingSong || !song}
               onClick={handleSkipSong}
             >
               {isSkippingSong ? (
                 <LoadingSpinner />
               ) : (
-                <>
-                  <SkipForward />
-                  Überspringen
-                </>
+                <SkipForward className="size-5 fill-current" />
               )}
             </Button>
           </div>

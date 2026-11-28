@@ -1,8 +1,8 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import {
-  BadgeX,
-  CircleCheckBig,
-  MoveRight,
+  ChevronRight,
+  CircleCheck,
+  CircleX,
   ThumbsUp,
   Trash2,
   TriangleAlert,
@@ -22,7 +22,7 @@ import {
 import { wishlistQueryKey, type WishlistItem } from "@/hooks/use-wishlist";
 import { apiClient } from "@/lib/api-client";
 import { useSession } from "@/lib/auth-client";
-import { CARD } from "@/lib/styles";
+import { SURFACE } from "@/lib/styles";
 import { cn } from "@/lib/utils";
 
 import { ConfirmAlert } from "./confirm-alert";
@@ -132,181 +132,183 @@ export default function WishlistItemCard({
     });
   }
 
+  const visibleShops = shops.filter(({ link }) => link);
+
   return (
     <article
-      className={cn(
-        CARD,
-        "group/card flex flex-col gap-2.5 p-4 transition-colors hover:border-white/15",
-        className,
-      )}
+      className={cn(SURFACE, "flex flex-col overflow-hidden", className)}
     >
       <GameCover
         imageUrl={item.imageUrl}
         label={`Titelbild von ${item.name}`}
         sizes="(min-width: 1280px) 25vw, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
         loading={imageLoading}
-        className="mb-2 w-full rounded-2xl ring-1 ring-white/10 transition-transform duration-300 group-hover/card:scale-[1.01]"
+        className="w-full"
         iconClassName="size-8"
       />
-      <div className="flex items-start justify-between gap-2">
-        <div className="min-w-0">
-          <h2 className="truncate text-lg font-semibold">{item.name}</h2>
-          {item.releaseDate && (
-            <p className="truncate text-sm text-muted-foreground">
-              Release: {item.releaseDate}
-            </p>
-          )}
-          <p className="truncate text-sm text-muted-foreground">
-            Hinzugefügt von {item.createdBy}
-          </p>
-          <div className="flex gap-2 items-center">
-            <p className="text-sm">Crossplay</p>
-            {item.crossplayAvailable ? (
-              <CircleCheckBig className="size-5 text-bonsai-leaf-light" />
-            ) : (
-              <BadgeX className="size-5 text-destructive" />
+      <div className="flex flex-1 flex-col gap-3 p-4">
+        <div className="flex items-start justify-between gap-2">
+          <div className="min-w-0">
+            <h2 className="truncate text-headline font-semibold">
+              {item.name}
+            </h2>
+            {item.releaseDate && (
+              <p className="truncate text-footnote text-label-secondary">
+                Release: {item.releaseDate}
+              </p>
             )}
+            <p className="truncate text-footnote text-label-secondary">
+              Hinzugefügt von {item.createdBy}
+            </p>
+          </div>
+          <div className="-mt-1 -mr-1.5 flex shrink-0 items-center">
+            <HoverCard>
+              <HoverCardTrigger
+                delay={10}
+                closeDelay={100}
+                render={
+                  <Button
+                    size="sm"
+                    variant={item.likedByMe ? "tinted" : "ghost"}
+                    type="button"
+                    aria-label={`${item.name} gefällt mir, ${item.likes?.length ?? 0} Likes`}
+                    aria-pressed={item.likedByMe}
+                    className="gap-1 px-2.5 tabular-nums"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      handleToggleLike();
+                    }}
+                  >
+                    <ThumbsUp
+                      className={cn(item.likedByMe && "fill-current")}
+                    />
+                    {item.likes?.length ?? 0}
+                  </Button>
+                }
+              />
+              <HoverCardContent
+                align="end"
+                className="flex w-60 flex-col gap-3"
+              >
+                <p className="flex items-center gap-2 text-subheadline font-semibold">
+                  <ThumbsUp className="size-4 text-tint" aria-hidden />
+                  Gefällt außerdem
+                </p>
+                {visibleLikes.length > 0 ? (
+                  <ul className="flex flex-wrap gap-1.5">
+                    {visibleLikes.map((user) => (
+                      <li
+                        key={user.id}
+                        className="flex max-w-full items-center gap-1.5 rounded-full bg-fill-tertiary py-0.5 pr-2.5 pl-0.5 text-footnote font-medium"
+                      >
+                        <Avatar size="sm" className="size-5">
+                          <AvatarImage src={user.image ?? undefined} alt="" />
+                          <AvatarFallback className="text-caption-2">
+                            {[...user.name][0]?.toUpperCase()}
+                          </AvatarFallback>
+                        </Avatar>
+                        <span className="truncate">{user.name}</span>
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p className="text-footnote text-label-secondary">
+                    Bisher noch niemandem.
+                  </p>
+                )}
+              </HoverCardContent>
+            </HoverCard>
+
+            <Button
+              className="text-system-red hover:bg-system-red/10 hover:text-system-red"
+              variant="ghost"
+              size="icon-sm"
+              type="button"
+              onClick={(e) => {
+                e.preventDefault();
+                setShowRemoveWishlistConfirm(true);
+              }}
+              aria-label={`${item.name} von der Wunschliste entfernen`}
+            >
+              <Trash2 />
+            </Button>
           </div>
         </div>
-        <div className="flex">
-          <HoverCard>
-            <HoverCardTrigger
-              delay={10}
-              closeDelay={100}
-              render={
-                <Button
-                  size="icon-sm"
-                  variant="ghost"
-                  type="button"
-                  aria-label={`${item.name} gefällt mir`}
-                  aria-pressed={item.likedByMe}
-                  className={cn(
-                    "relative text-muted-foreground   hover:bg-bonsai-leaf-light/10 hover:text-bonsai-leaf-light data-popup-open:text-bonsai-leaf-light dark:hover:bg-bonsai-leaf-light/15",
-                    item.likedByMe && "text-bonsai-leaf-light",
-                  )}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    handleToggleLike();
-                  }}
-                >
-                  <span className="text-xs absolute -top-3 -right-1 bg-bonsai-leaf-light rounded-full w-4 h-4 text-background flex items-center justify-center">
-                    {item.likes?.length ?? 0}
-                  </span>
-                  <ThumbsUp />
-                </Button>
-              }
-            />
-            <HoverCardContent
-              align="end"
-              className="flex w-60 flex-col gap-3 rounded-xl border border-foreground/10 bg-background p-3 shadow-lg ring-0"
-            >
-              <p className="flex items-center gap-2 text-sm font-semibold">
-                <ThumbsUp className="size-4 text-bonsai-leaf-light" />
-                Gefällt außerdem
-              </p>
-              {visibleLikes.length > 0 ? (
-                <ul className="flex flex-wrap gap-1.5">
-                  {visibleLikes.map((user) => (
-                    <li
-                      key={user.id}
-                      className="flex max-w-full items-center gap-1.5 rounded-full border border-accent py-0.5 pr-2.5 pl-0.5 text-xs font-medium text-bonsai-pot"
-                    >
-                      <Avatar size="sm" className="size-5">
-                        <AvatarImage src={user.image ?? undefined} alt="" />
-                        <AvatarFallback className="text-[0.625rem]">
-                          {[...user.name][0]?.toUpperCase()}
-                        </AvatarFallback>
-                      </Avatar>
-                      <span className="truncate">{user.name}</span>
-                    </li>
-                  ))}
-                </ul>
-              ) : (
-                <p className="text-xs text-muted-foreground">
-                  Bisher noch niemandem.
-                </p>
-              )}
-            </HoverCardContent>
-          </HoverCard>
-
-          <Button
-            className="text-muted-foreground   hover:bg-destructive/10 hover:text-destructive dark:hover:bg-destructive/20"
-            variant="ghost"
-            size="icon-sm"
-            type="button"
-            onClick={(e) => {
-              e.preventDefault();
-              setShowRemoveWishlistConfirm(true);
-            }}
-            aria-label={`${item.name} von der Wunschliste entfernen`}
-          >
-            <Trash2 />
-          </Button>
-        </div>
-      </div>
-      {item.description.length > DESCRIPTION_PREVIEW_LENGTH ? (
-        <div className="flex flex-col items-start gap-1">
-          <p className="line-clamp-3 text-sm leading-relaxed text-bonsai-pot">
+        <p className="flex items-center gap-1.5 text-footnote text-label-secondary">
+          {item.crossplayAvailable ? (
+            <CircleCheck className="size-4 text-system-green" aria-hidden />
+          ) : (
+            <CircleX className="size-4 text-label-tertiary" aria-hidden />
+          )}
+          {item.crossplayAvailable ? "Crossplay möglich" : "Kein Crossplay"}
+        </p>
+        {item.description.length > DESCRIPTION_PREVIEW_LENGTH ? (
+          <div className="flex flex-col items-start gap-1">
+            <p className="line-clamp-3 text-subheadline text-label-secondary">
+              {item.description}
+            </p>
+            <Dialog>
+              <DialogTrigger
+                render={
+                  <Button
+                    className="-my-2 h-auto px-0 py-2"
+                    variant="link"
+                    size="xs"
+                    type="button"
+                    aria-label={`Mehr anzeigen: Beschreibung von ${item.name}`}
+                  >
+                    Mehr anzeigen
+                  </Button>
+                }
+              />
+              <DialogContent>
+                <DialogHeader>
+                  <DialogTitle>{item.name}</DialogTitle>
+                  <DialogDescription className="text-body">
+                    {item.description}
+                  </DialogDescription>
+                </DialogHeader>
+              </DialogContent>
+            </Dialog>
+          </div>
+        ) : (
+          <p className="text-subheadline text-label-secondary empty:hidden">
             {item.description}
           </p>
-          <Dialog>
-            <DialogTrigger
-              render={
-                <button
-                  className="cursor-pointer py-1 text-sm font-medium text-muted-foreground   hover:text-bonsai-leaf-light"
-                  type="button"
-                  aria-label={`Mehr anzeigen: Beschreibung von ${item.name}`}
+        )}
+        {visibleShops.length > 0 && (
+          <ul className="mt-auto -mx-4 -mb-4 pt-1">
+            {visibleShops.map(({ name, Logo, link, price, isLinkBroken }) => (
+              <li key={name} className="[--hairline-inset:1rem] hairline-top">
+                <Link
+                  href={link!}
+                  className="flex min-h-11 items-center gap-2.5 px-4 py-2 text-subheadline outline-none hover:bg-fill-quaternary focus-visible:bg-fill-quaternary active:bg-fill-tertiary"
                 >
-                  Mehr anzeigen
-                </button>
-              }
-            />
-            <DialogContent className="sm:max-w-lg">
-              <DialogHeader>
-                <DialogTitle className="pr-8 leading-snug">
-                  {item.name}
-                </DialogTitle>
-                <DialogDescription className="max-h-[60vh] overflow-y-auto leading-relaxed">
-                  {item.description}
-                </DialogDescription>
-              </DialogHeader>
-            </DialogContent>
-          </Dialog>
-        </div>
-      ) : (
-        <p className="text-sm leading-relaxed text-muted-foreground empty:hidden">
-          {item.description}
-        </p>
-      )}
-      <div className="mt-auto flex flex-col gap-1">
-        {shops.map(
-          ({ name, Logo, link, price, isLinkBroken }) =>
-            link && (
-              <div key={name} className="flex flex-col gap-0.5">
-                <div className="flex items-baseline justify-between gap-2">
-                  <Link
-                    href={link}
-                    className="group -my-0.5 flex w-fit items-center gap-1 py-0.5 text-sm font-medium text-muted-foreground   hover:text-bonsai-leaf-light"
-                  >
-                    <Logo className="size-3.5 shrink-0" />
-                    {name}
-                    <MoveRight className="size-4   " />
-                  </Link>
+                  <Logo className="size-4 shrink-0 text-label-secondary" />
+                  <span className="min-w-0 flex-1 truncate">{name}</span>
                   {price !== null && (
-                    <span className="shrink-0 text-sm font-medium text-bonsai-leaf-light">
+                    <span className="shrink-0 font-semibold tabular-nums">
                       {price} €
                     </span>
                   )}
-                </div>
+                  <ChevronRight
+                    className="size-4 shrink-0 text-label-tertiary"
+                    aria-hidden
+                  />
+                </Link>
                 {isLinkBroken && (
-                  <p className="flex items-start gap-1 text-xs text-amber-500">
-                    <TriangleAlert className="mt-px size-3.5 shrink-0" />
+                  <p className="-mt-1 flex items-start gap-1.5 px-4 pb-2.5 text-footnote text-system-orange">
+                    <TriangleAlert
+                      className="mt-px size-3.5 shrink-0"
+                      aria-hidden
+                    />
                     Link konnte zuletzt nicht gelesen werden, der Preis ist
                     vielleicht veraltet.
                   </p>
                 )}
-              </div>
-            ),
+              </li>
+            ))}
+          </ul>
         )}
       </div>
       <ConfirmAlert
@@ -315,6 +317,7 @@ export default function WishlistItemCard({
         onOpenChange={setShowRemoveWishlistConfirm}
         onConfirm={() => handleRemoveWishlistItem(item.id)}
         title="Spiel entfernen?"
+        confirmLabel="Entfernen"
       />
     </article>
   );

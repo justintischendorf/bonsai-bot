@@ -31,7 +31,7 @@ import {
   watchQueueQueryKey,
 } from "@/hooks/use-watch-queue";
 import { apiClient } from "@/lib/api-client";
-import { CARD_ROW } from "@/lib/styles";
+import { QUEUE_ROW, QUEUE_ROW_CONTENT, SURFACE } from "@/lib/styles";
 import { cn } from "@/lib/utils";
 
 import { Button } from "./ui/button";
@@ -86,17 +86,14 @@ function SortableVideo({
       ref={setNodeRef}
       style={{ transform: CSS.Translate.toString(transform) }}
       className={cn(
-        cn(
-          "flex shrink-0 items-center gap-2 rounded-xl border p-2 sm:gap-3 sm:p-3",
-          CARD_ROW,
-        ),
-        isDragging && "relative z-10 border-bonsai-leaf-light shadow-lg",
+        QUEUE_ROW,
+        isDragging && "z-10 bg-surface-raised shadow-xl",
       )}
     >
       <Button
         ref={setActivatorNodeRef}
         aria-label={`${video.title} verschieben`}
-        className="shrink-0 cursor-grab touch-none text-muted-foreground active:cursor-grabbing"
+        className="-mr-1 cursor-grab touch-none self-center text-label-tertiary active:cursor-grabbing"
         variant="ghost"
         size="icon-sm"
         type="button"
@@ -105,7 +102,7 @@ function SortableVideo({
       >
         <GripVertical />
       </Button>
-      <div className="relative aspect-video w-20 shrink-0 overflow-hidden rounded-md bg-muted">
+      <div className="relative aspect-video w-20 shrink-0 self-center overflow-hidden rounded-md bg-fill-tertiary">
         <Image
           src={video.thumbnailUrl}
           alt=""
@@ -114,28 +111,29 @@ function SortableVideo({
           className="object-cover"
         />
       </div>
-      <div className="min-w-0 flex-1">
-        <h3 className="line-clamp-2 text-sm font-semibold">
-          <span className="mr-2 font-medium text-muted-foreground">
-            {index + 1}
-          </span>
-          {video.title}
-        </h3>
-        <p className="truncate text-xs text-muted-foreground">
-          {video.channel} · Gewünscht von {video.requestedBy}
-        </p>
+      <div className={QUEUE_ROW_CONTENT}>
+        <div className="min-w-0 flex-1">
+          <h3 className="line-clamp-2 text-subheadline font-semibold">
+            <span className="mr-1.5 font-normal text-label-secondary tabular-nums">
+              {index + 1}
+            </span>
+            {video.title}
+          </h3>
+          <p className="truncate text-footnote text-label-secondary">
+            {video.channel} · Gewünscht von {video.requestedBy}
+          </p>
+        </div>
+        <Button
+          aria-label={`${video.title} aus der Warteschlange entfernen`}
+          variant="ghost"
+          size="icon-sm"
+          type="button"
+          disabled={isRemoveDisabled}
+          onClick={() => onRemove(video.id)}
+        >
+          <X />
+        </Button>
       </div>
-      <Button
-        aria-label={`${video.title} aus der Warteschlange entfernen`}
-        className="shrink-0"
-        variant="ghost"
-        size="icon-sm"
-        type="button"
-        disabled={isRemoveDisabled}
-        onClick={() => onRemove(video.id)}
-      >
-        <X />
-      </Button>
     </article>
   );
 }
@@ -221,16 +219,20 @@ export default function WatchQueue() {
   }
 
   return (
-    <section className="flex min-w-0 flex-1 flex-col gap-4">
-      <div className="flex min-w-0 flex-wrap items-baseline gap-x-3">
-        <h2 className="text-lg font-semibold">Warteschlange</h2>
+    <section className="flex min-w-0 flex-1 flex-col gap-3">
+      <div className="flex min-h-11 min-w-0 flex-wrap items-center gap-x-2 px-1">
+        <h2 className="text-title-3 font-semibold">Warteschlange</h2>
         <Ghost name="watch-queue-video-count" isLoading={isWatchQueueLoading}>
-          <span className="text-sm text-muted-foreground">
+          <span className="text-subheadline text-label-secondary tabular-nums">
             {videos.length} {videos.length === 1 ? "Video" : "Videos"}
           </span>
         </Ghost>
       </div>
-      {!isWatchQueueLoading && videos.length === 0 && <WatchQueueEmpty />}
+      {!isWatchQueueLoading && videos.length === 0 && (
+        <div className={SURFACE}>
+          <WatchQueueEmpty />
+        </div>
+      )}
       <DndContext
         id="watch-queue"
         sensors={sensors}
@@ -248,7 +250,13 @@ export default function WatchQueue() {
           items={videos.map((video) => video.id)}
           strategy={verticalListSortingStrategy}
         >
-          <div ref={listRef} className="flex flex-col gap-2 overflow-y-auto">
+          <div
+            ref={listRef}
+            className={cn(
+              SURFACE,
+              "flex flex-col overflow-y-auto overscroll-contain empty:hidden",
+            )}
+          >
             <Ghost name="watch-queue" isLoading={isWatchQueueLoading} count>
               {videos.map((video, index) => (
                 <SortableVideo

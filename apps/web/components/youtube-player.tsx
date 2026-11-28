@@ -99,7 +99,7 @@ export default function YouTubePlayer({
     <div
       ref={containerRef}
       className={cn(
-        "aspect-video w-full overflow-hidden rounded-xl bg-muted [&_iframe]:size-full",
+        "aspect-video w-full overflow-hidden rounded-2xl bg-black [&_iframe]:size-full",
         className,
       )}
     />
