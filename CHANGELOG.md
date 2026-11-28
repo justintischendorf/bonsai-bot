@@ -8,6 +8,15 @@ and this project adheres to
 
 ## [Unreleased]
 
+## [1.8.1] - 2026-11-28
+
+### Fixed
+
+- The header, the tab bar and the likes popup on the wishlist are opaque,
+  the content underneath no longer shows through. ([#65])
+- The shop rows of a wishlist game are highlighted with rounded corners on
+  hover, inset like the separators between them. ([#65])
+
 ## [1.8.0] - 2026-11-28
 
 ### Added
@@ -308,7 +317,8 @@ and this project adheres to
   Instant Gaming prices, the music player with Lavalink and the slash
   commands `/ping` and `/link`.
 
-[Unreleased]: https://github.com/justintischendorf/Bonsai-Bot/compare/v1.8.0...HEAD
+[Unreleased]: https://github.com/justintischendorf/Bonsai-Bot/compare/v1.8.1...HEAD
+[1.8.1]: https://github.com/justintischendorf/Bonsai-Bot/compare/v1.8.0...v1.8.1
 [1.8.0]: https://github.com/justintischendorf/Bonsai-Bot/compare/v1.7.3...v1.8.0
 [1.7.3]: https://github.com/justintischendorf/Bonsai-Bot/compare/v1.7.2...v1.7.3
 [1.7.2]: https://github.com/justintischendorf/Bonsai-Bot/compare/v1.7.1...v1.7.2
@@ -362,3 +372,4 @@ and this project adheres to
 [#56]: https://github.com/justintischendorf/Bonsai-Bot/pull/56
 [#59]: https://github.com/justintischendorf/Bonsai-Bot/pull/59
 [#62]: https://github.com/justintischendorf/Bonsai-Bot/pull/62
+[#65]: https://github.com/justintischendorf/Bonsai-Bot/pull/65
