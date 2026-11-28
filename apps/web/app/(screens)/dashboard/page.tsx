@@ -64,7 +64,7 @@ function StatCard({
     <div
       className={cn(
         SURFACE,
-        "flex min-w-0 flex-col justify-between gap-3 p-4 sm:gap-5 sm:p-5",
+        "flex min-w-0 flex-col justify-between gap-3 p-4 sm:min-h-40 sm:gap-5 sm:p-5",
       )}
     >
       <dt className="flex min-w-0 items-center gap-1.5 text-footnote font-semibold text-label-secondary">
