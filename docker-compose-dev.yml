@@ -15,7 +15,7 @@ services:
       SERVER_ADDRESS: 0.0.0.0
       LAVALINK_SERVER_PASSWORD: dev-password
       _JAVA_OPTIONS: -Xmx512m
-      LAVALINK_PLUGINS_0_DEPENDENCY: dev.lavalink.youtube:youtube-plugin:2be8e542d3f6f178e048dca565892684c2e40177
+      LAVALINK_PLUGINS_0_DEPENDENCY: dev.lavalink.youtube:youtube-plugin:e41dd95f8bd134b51e75080fb28cc805fecb431a
       LAVALINK_PLUGINS_0_SNAPSHOT: "true"
       LAVALINK_SERVER_SOURCES_YOUTUBE: "false"
       LAVALINK_SERVER_SOURCES_BANDCAMP: "false"
