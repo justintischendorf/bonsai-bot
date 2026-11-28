@@ -277,12 +277,15 @@ export default function WishlistItemCard({
           </p>
         )}
         {visibleShops.length > 0 && (
-          <ul className="mt-auto -mx-4 -mb-4 pt-1">
+          <ul className="mt-auto -mx-4 -mb-4 px-2 pt-1 pb-2">
             {visibleShops.map(({ name, Logo, link, price, isLinkBroken }) => (
-              <li key={name} className="[--hairline-inset:1rem] hairline-top">
+              <li
+                key={name}
+                className="hairline-top [--hairline-inset-end:0.5rem] [--hairline-inset:0.5rem] has-[a:hover]:before:opacity-0 [li:has(a:hover)+&]:before:opacity-0"
+              >
                 <Link
                   href={link!}
-                  className="flex min-h-11 items-center gap-2.5 px-4 py-2 text-subheadline outline-none hover:bg-fill-quaternary focus-visible:bg-fill-quaternary active:bg-fill-tertiary"
+                  className="flex min-h-11 items-center gap-2.5 rounded-xl px-2 py-2 text-subheadline outline-none hover:bg-fill-quaternary focus-visible:bg-fill-quaternary active:bg-fill-tertiary"
                 >
                   <Logo className="size-4 shrink-0 text-label-secondary" />
                   <span className="min-w-0 flex-1 truncate">{name}</span>
@@ -297,7 +300,7 @@ export default function WishlistItemCard({
                   />
                 </Link>
                 {isLinkBroken && (
-                  <p className="-mt-1 flex items-start gap-1.5 px-4 pb-2.5 text-footnote text-system-orange">
+                  <p className="-mt-1 flex items-start gap-1.5 px-2 pb-2.5 text-footnote text-system-orange">
                     <TriangleAlert
                       className="mt-px size-3.5 shrink-0"
                       aria-hidden

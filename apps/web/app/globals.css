@@ -118,7 +118,7 @@
   --secondary-system-fill: rgb(120 120 128 / 0.16);
   --tertiary-system-fill: rgb(118 118 128 / 0.12);
   --quaternary-system-fill: rgb(116 116 128 / 0.08);
-  --material: rgb(249 249 249 / 0.78);
+  --material: rgb(249 249 249);
   /* Barrierefreie Variante von systemGreen, damit Text den Kontrast erreicht */
   --tint: #248a3d;
   --on-tint: #ffffff;
@@ -141,7 +141,7 @@
     --secondary-system-fill: rgb(120 120 128 / 0.32);
     --tertiary-system-fill: rgb(118 118 128 / 0.24);
     --quaternary-system-fill: rgb(118 118 128 / 0.18);
-    --material: rgb(30 30 30 / 0.74);
+    --material: rgb(30 30 30);
     --tint: #30d158;
     --on-tint: #000000;
     --system-green: #30d158;
@@ -168,10 +168,10 @@
   }
 }
 
+/* Deckende Fläche für Leisten und schwebende Elemente, damit der Inhalt
+   darunter nicht durchscheint */
 @utility material {
   background-color: var(--material);
-  backdrop-filter: saturate(180%) blur(20px);
-  -webkit-backdrop-filter: saturate(180%) blur(20px);
 }
 
 @utility hairline-top {
@@ -180,7 +180,7 @@
     content: "";
     position: absolute;
     top: 0;
-    right: 0;
+    right: var(--hairline-inset-end, 0);
     left: var(--hairline-inset, 0);
     height: 1px;
     background-color: var(--separator);
