@@ -62,7 +62,7 @@ export default function DashboardLayout({
               name="discord-server-info"
               isLoading={isDiscordServerInfoLoading}
             >
-              <span className={VERSION_CLASS}>v1.8.0</span>
+              <span className={VERSION_CLASS}>v1.8.1</span>
               <div className="flex h-8 min-w-0 items-center gap-2 rounded-full bg-fill-tertiary p-1 min-[400px]:pr-3 md:max-lg:pr-1">
                 <Image
                   loading="eager"
