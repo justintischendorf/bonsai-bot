@@ -6,14 +6,10 @@ import { LoginForm } from "@/components/login-form";
 
 export default function LoginPage() {
   return (
-    <div className="relative isolate flex min-h-svh flex-col items-center justify-center bg-background p-6 md:p-10">
-      <div
-        aria-hidden
-        className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_35%_40%_at_50%_40%,--theme(--color-bonsai-leaf/18%),transparent)]"
-      />
+    <main className="flex min-h-svh flex-col items-center justify-center bg-grouped px-4 pt-[max(1.5rem,env(safe-area-inset-top))] pb-[max(1.5rem,env(safe-area-inset-bottom))]">
       <div className="flex w-full max-w-sm flex-col items-center gap-8">
         <div className="flex flex-col items-center gap-4">
-          <BonsaiLogo className="size-24 drop-shadow-[0_0_30px_#4ade8040]" />
+          <BonsaiLogo className="size-24" />
           <Image
             loading="eager"
             className="h-auto w-64"
@@ -24,6 +20,6 @@ export default function LoginPage() {
         </div>
         <LoginForm className="w-full" />
       </div>
-    </div>
+    </main>
   );
 }

@@ -29,7 +29,7 @@ import {
   useMusicQueue,
 } from "@/hooks/use-music-queue";
 import { apiClient } from "@/lib/api-client";
-import { CARD_ROW } from "@/lib/styles";
+import { QUEUE_ROW, QUEUE_ROW_CONTENT, SURFACE } from "@/lib/styles";
 import { cn } from "@/lib/utils";
 
 import { MusicQueueDialog } from "./music-queue-dialog";
@@ -95,17 +95,14 @@ function SortableSong({
       ref={setNodeRef}
       style={{ transform: CSS.Translate.toString(transform) }}
       className={cn(
-        cn(
-          "flex shrink-0 items-center gap-2 rounded-xl border p-2 sm:gap-3 sm:p-3",
-          CARD_ROW,
-        ),
-        isDragging && "relative z-10 border-bonsai-leaf-light shadow-lg",
+        QUEUE_ROW,
+        isDragging && "z-10 bg-surface-raised shadow-xl",
       )}
     >
       <Button
         ref={setActivatorNodeRef}
         aria-label={`${song.title} verschieben`}
-        className="shrink-0 cursor-grab touch-none text-muted-foreground active:cursor-grabbing"
+        className="-mr-1 cursor-grab touch-none self-center text-label-tertiary active:cursor-grabbing"
         variant="ghost"
         size="icon-sm"
         type="button"
@@ -117,38 +114,36 @@ function SortableSong({
       <SongCover
         artworkUrl={song.artworkUrl}
         label={`Cover von ${song.title}`}
-        sizes="40px"
-        className="size-10 rounded-md bg-muted"
-        iconClassName="size-4 text-muted-foreground"
+        sizes="44px"
+        className="size-11 self-center rounded-md bg-fill-tertiary"
+        iconClassName="size-4 text-label-tertiary"
       />
-      <div className="min-w-0 flex-1">
-        <h3 className="line-clamp-2 text-sm font-semibold">
-          <span className="mr-2 font-medium text-muted-foreground">
-            {index + 1}
-          </span>
-          {song.title}
-        </h3>
-        <p className="truncate text-xs text-muted-foreground">
-          <span className="font-medium text-bonsai-leaf-light tabular-nums sm:hidden">
-            {formatDuration(song.duration)} ·{" "}
-          </span>
-          {song.artist} · Gewünscht von {song.requestedBy}
-        </p>
+      <div className={QUEUE_ROW_CONTENT}>
+        <div className="min-w-0 flex-1">
+          <h3 className="line-clamp-2 text-subheadline font-semibold">
+            <span className="mr-1.5 font-normal text-label-secondary tabular-nums">
+              {index + 1}
+            </span>
+            {song.title}
+          </h3>
+          <p className="truncate text-footnote text-label-secondary">
+            {song.artist} · Gewünscht von {song.requestedBy}
+          </p>
+        </div>
+        <span className="shrink-0 text-footnote text-label-secondary tabular-nums">
+          {formatDuration(song.duration)}
+        </span>
+        <Button
+          aria-label={`${song.title} aus der Warteschlange entfernen`}
+          variant="ghost"
+          size="icon-sm"
+          type="button"
+          disabled={isRemoveDisabled}
+          onClick={() => onRemove(song.id)}
+        >
+          <X />
+        </Button>
       </div>
-      <span className="hidden shrink-0 text-xs font-medium text-bonsai-leaf-light tabular-nums sm:inline">
-        {formatDuration(song.duration)}
-      </span>
-      <Button
-        aria-label={`${song.title} aus der Warteschlange entfernen`}
-        className="shrink-0"
-        variant="ghost"
-        size="icon-sm"
-        type="button"
-        disabled={isRemoveDisabled}
-        onClick={() => onRemove(song.id)}
-      >
-        <X />
-      </Button>
     </article>
   );
 }
@@ -234,19 +229,23 @@ export default function MusicQueue() {
   }
 
   return (
-    <section className="flex min-w-0 flex-1 flex-col gap-4">
-      <div className="flex items-center justify-between gap-4">
-        <div className="flex min-w-0 flex-wrap items-baseline gap-x-3">
-          <h2 className="text-lg font-semibold">Warteschlange</h2>
+    <section className="flex min-w-0 flex-1 flex-col gap-3">
+      <div className="flex min-h-11 items-center justify-between gap-4 px-1">
+        <div className="flex min-w-0 flex-wrap items-baseline gap-x-2">
+          <h2 className="text-title-3 font-semibold">Warteschlange</h2>
           <Ghost name="music-queue-song-count" isLoading={isMusicQueueLoading}>
-            <span className="text-sm text-muted-foreground">
+            <span className="text-subheadline text-label-secondary tabular-nums">
               {songs.length} {songs.length === 1 ? "Song" : "Songs"}
             </span>
           </Ghost>
         </div>
         <MusicQueueDialog />
       </div>
-      {!isMusicQueueLoading && songs.length === 0 && <MusicQueueEmpty />}
+      {!isMusicQueueLoading && songs.length === 0 && (
+        <div className={SURFACE}>
+          <MusicQueueEmpty />
+        </div>
+      )}
       <DndContext
         id="music-queue"
         sensors={sensors}
@@ -264,7 +263,13 @@ export default function MusicQueue() {
           items={songs.map((song) => song.id)}
           strategy={verticalListSortingStrategy}
         >
-          <div ref={listRef} className="flex flex-col gap-2 overflow-y-auto">
+          <div
+            ref={listRef}
+            className={cn(
+              SURFACE,
+              "flex flex-col overflow-y-auto overscroll-contain empty:hidden",
+            )}
+          >
             <Ghost name="music-queue" isLoading={isMusicQueueLoading} count>
               {songs.map((song, index) => (
                 <SortableSong

@@ -1,9 +1,8 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { Check, Gamepad2, ListPlus, X } from "lucide-react";
+import { Check, ListPlus, X } from "lucide-react";
 import { useRef, useState } from "react";
 
 import {
-  FORM_DIALOG_CONTENT,
   FormDialogFooter,
   FormDialogHeader,
   IconField,
@@ -21,18 +20,32 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { Label } from "@/components/ui/label";
+import { SegmentedControl } from "@/components/ui/segmented-control";
 import { wishlistQueryKey } from "@/hooks/use-wishlist";
 import { apiClient } from "@/lib/api-client";
-import { OUTLINE_BUTTON, PRIMARY_BUTTON } from "@/lib/styles";
-import { cn } from "@/lib/utils";
 
 import LoadingSpinner from "./loading-spinner";
-import { RadioGroup, RadioGroupItem } from "./ui/radio-group";
 import { toast } from "./ui/toast";
 
 const CROSSPLAY_OPTIONS = [
-  { value: "yes", label: "Ja", Icon: Check },
-  { value: "no", label: "Nein", Icon: X },
+  {
+    value: "yes",
+    label: (
+      <>
+        <Check aria-hidden />
+        Ja
+      </>
+    ),
+  },
+  {
+    value: "no",
+    label: (
+      <>
+        <X aria-hidden />
+        Nein
+      </>
+    ),
+  },
 ];
 
 export function WishlistItemDialog() {
@@ -103,20 +116,13 @@ export function WishlistItemDialog() {
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
       <DialogTrigger
         render={
-          <Button
-            className={cn(PRIMARY_BUTTON, "w-full shrink-0 sm:w-auto")}
-            variant="outline"
-            type="button"
-          >
+          <Button className="w-full shrink-0 sm:w-auto" type="button">
             <ListPlus />
             Spiel hinzufügen
           </Button>
         }
       />
-      <DialogContent
-        className={FORM_DIALOG_CONTENT}
-        initialFocus={firstFieldRef}
-      >
+      <DialogContent initialFocus={firstFieldRef}>
         <form
           className="grid gap-6"
           onSubmit={(e) => {
@@ -124,19 +130,15 @@ export function WishlistItemDialog() {
             handleSubmit();
           }}
         >
-          <FormDialogHeader
-            Icon={Gamepad2}
-            eyebrow="Wunschliste"
-            title="Spiel hinzufügen"
-          >
+          <FormDialogHeader title="Spiel hinzufügen">
             Gib am besten die Links aller drei Stores an, dann vergleicht Bonsai
             die Preise und findet das{" "}
-            <strong className="font-medium text-neutral-100">
+            <strong className="font-semibold text-label">
               günstigste Angebot
             </strong>
             .
           </FormDialogHeader>
-          <div className="relative flex flex-col gap-4">
+          <div className="flex flex-col gap-4">
             <IconField
               id="steam-link"
               ref={firstFieldRef}
@@ -175,55 +177,31 @@ export function WishlistItemDialog() {
               placeholder="https://store.playstation.com/de-de/concept/12345678"
             />
             <div className="flex flex-col gap-2">
-              <Label id="crossplay-label" className="text-neutral-200">
+              <Label id="crossplay-label" className="px-1">
                 Crossplay
-                <span className="text-xs font-normal text-neutral-500">
+                <span className="font-normal text-label-tertiary">
                   PlayStation 5 und PC
                 </span>
               </Label>
-              <RadioGroup
+              <SegmentedControl
                 aria-labelledby="crossplay-label"
-                className="grid-cols-2"
+                options={CROSSPLAY_OPTIONS}
                 value={crossplayAvailable ? "yes" : "no"}
                 onValueChange={(value) =>
                   setCrossplayAvailable(value === "yes")
                 }
-              >
-                {CROSSPLAY_OPTIONS.map(({ value, label, Icon }) => (
-                  <Label
-                    key={value}
-                    htmlFor={`crossplay-${value}`}
-                    className="flex cursor-pointer items-center gap-3 rounded-xl border border-white/10 bg-black/40 px-3.5 py-3 font-normal text-neutral-300 transition-colors hover:border-white/20 has-data-checked:border-bonsai-leaf-light/60 has-data-checked:bg-bonsai-leaf/10 has-data-checked:text-white"
-                  >
-                    <RadioGroupItem
-                      value={value}
-                      id={`crossplay-${value}`}
-                      className="data-checked:border-bonsai-leaf-light data-checked:bg-bonsai-leaf-light dark:data-checked:bg-bonsai-leaf-light"
-                    />
-                    <Icon className="size-4 text-neutral-500" />
-                    {label}
-                  </Label>
-                ))}
-              </RadioGroup>
+              />
             </div>
           </div>
           <FormDialogFooter>
             <DialogClose
               render={
-                <Button
-                  className={OUTLINE_BUTTON}
-                  variant="outline"
-                  type="button"
-                >
+                <Button variant="secondary" type="button">
                   Abbrechen
                 </Button>
               }
             />
-            <Button
-              className={PRIMARY_BUTTON}
-              type="submit"
-              disabled={isAddingWishlistItem}
-            >
+            <Button type="submit" disabled={isAddingWishlistItem}>
               {isAddingWishlistItem ? (
                 <LoadingSpinner message="Wird hinzugefügt..." />
               ) : (

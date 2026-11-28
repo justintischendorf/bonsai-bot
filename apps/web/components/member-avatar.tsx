@@ -12,7 +12,8 @@ export function MemberAvatar({ member }: { member: Member }) {
       <AvatarImage src={member.avatarUrl} alt={member.name} />
       <AvatarFallback>{[...member.name][0]?.toUpperCase()}</AvatarFallback>
       <AvatarBadge
-        className={member.online ? "bg-positive" : "bg-destructive"}
+        className={member.online ? "bg-system-green" : "bg-system-gray"}
+        aria-label={member.online ? "Online" : "Offline"}
       />
     </Avatar>
   );
