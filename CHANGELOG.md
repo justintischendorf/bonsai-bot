@@ -8,6 +8,33 @@ and this project adheres to
 
 ## [Unreleased]
 
+## [1.8.0] - 2026-11-28
+
+### Added
+
+- The dashboard has a light appearance and follows the light or dark mode
+  of the device. ([#62])
+
+### Changed
+
+- The dashboard is redesigned along the Apple Human Interface Guidelines,
+  with the system font, iOS system colors and text styles, large titles and
+  grouped lists. ([#62])
+- A tab bar replaces the breadcrumbs. On phones it sits at the bottom of
+  the screen, from tablet width on in the header. ([#62])
+- Dialogs open as a sheet from the bottom on phones. Removing a game from
+  the wishlist asks in an alert with a red "Entfernen" button instead of
+  "Weiter". ([#62])
+- Crossplay is chosen with a segmented control. ([#62])
+- The keywords in the descriptions at the top of the wishlist, Bonsai FM
+  and Bonsai Watch are bold again instead of green, green is kept for
+  controls. ([#62])
+- Offline members have a gray instead of a red dot. ([#62])
+- On desktop the member list fills the height next to the stats and shows
+  all members. ([#62])
+- Animations are reduced when the device asks for reduced motion. ([#62])
+- The loading skeletons are measured again for the new design. ([#62])
+
 ## [1.7.3] - 2026-11-28
 
 ### Fixed
@@ -281,7 +308,8 @@ and this project adheres to
   Instant Gaming prices, the music player with Lavalink and the slash
   commands `/ping` and `/link`.
 
-[Unreleased]: https://github.com/justintischendorf/Bonsai-Bot/compare/v1.7.3...HEAD
+[Unreleased]: https://github.com/justintischendorf/Bonsai-Bot/compare/v1.8.0...HEAD
+[1.8.0]: https://github.com/justintischendorf/Bonsai-Bot/compare/v1.7.3...v1.8.0
 [1.7.3]: https://github.com/justintischendorf/Bonsai-Bot/compare/v1.7.2...v1.7.3
 [1.7.2]: https://github.com/justintischendorf/Bonsai-Bot/compare/v1.7.1...v1.7.2
 [1.7.1]: https://github.com/justintischendorf/Bonsai-Bot/compare/v1.7.0...v1.7.1
@@ -333,3 +361,4 @@ and this project adheres to
 [#54]: https://github.com/justintischendorf/Bonsai-Bot/pull/54
 [#56]: https://github.com/justintischendorf/Bonsai-Bot/pull/56
 [#59]: https://github.com/justintischendorf/Bonsai-Bot/pull/59
+[#62]: https://github.com/justintischendorf/Bonsai-Bot/pull/62

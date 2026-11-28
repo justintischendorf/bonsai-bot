@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { useMusicQueue } from "@/hooks/use-music-queue";
+import { SURFACE } from "@/lib/styles";
 import { cn } from "@/lib/utils";
 
 import SongCover from "./song-cover";
@@ -21,8 +22,10 @@ export default function NowPlaying({
   return (
     <article
       className={cn(
-        "relative flex w-full items-center gap-3 rounded-xl border p-3 sm:w-1/2 lg:w-1/4",
-        href && "hover:border-bonsai-leaf-light",
+        SURFACE,
+        "relative flex w-full min-w-0 items-center gap-3 p-3 pr-4 transition-colors",
+        href &&
+          "has-[a:hover]:bg-surface-raised has-[a:focus-visible]:ring-4 has-[a:focus-visible]:ring-tint/40",
         className,
       )}
     >
@@ -30,22 +33,24 @@ export default function NowPlaying({
         <Link
           href={href}
           aria-label="Zu Bonsai FM"
-          className="absolute inset-0 rounded-xl"
+          className="absolute inset-0 rounded-3xl outline-none"
         />
       )}
       <SongCover
         artworkUrl={song.artworkUrl}
         label={`Cover von ${song.title}`}
         sizes="52px"
-        className="size-13 rounded-md bg-muted"
-        iconClassName="size-5 text-muted-foreground"
+        className="size-13 rounded-lg bg-fill-tertiary"
+        iconClassName="size-5 text-label-tertiary"
       />
       <div className="flex min-w-0 flex-1 flex-col justify-center">
-        <p className="text-xs text-muted-foreground">
+        <p className="text-footnote font-medium text-tint">
           {playback.paused ? "Pausiert" : "Läuft gerade"}
         </p>
-        <h2 className="truncate text-sm font-semibold">{song.title}</h2>
-        <p className="truncate text-xs font-medium text-muted-foreground">
+        <h2 className="truncate text-subheadline font-semibold">
+          {song.title}
+        </h2>
+        <p className="truncate text-footnote text-label-secondary">
           {song.artist}
         </p>
       </div>

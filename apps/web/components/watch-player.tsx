@@ -19,7 +19,7 @@ import {
   watchQueueQueryKey,
 } from "@/hooks/use-watch-queue";
 import { apiClient } from "@/lib/api-client";
-import { ICON_TILE, OUTLINE_BUTTON, PLACEHOLDER } from "@/lib/styles";
+import { PLACEHOLDER } from "@/lib/styles";
 import { cn } from "@/lib/utils";
 
 import LoadingSpinner from "./loading-spinner";
@@ -57,8 +57,6 @@ type Sample = { time: number; at: number; playing: boolean };
 type LeadKind = "seek" | "resume";
 
 type PlaybackIssue = "blocked" | "unavailable" | "stuck";
-
-const buttonStyles = OUTLINE_BUTTON;
 
 const ERROR_TITLES: Record<PlaybackAction, string> = {
   play: "Fehler beim Abspielen des Videos",
@@ -443,7 +441,7 @@ export default function WatchPlayer({ className }: { className?: string }) {
   }
 
   return (
-    <section className={cn("flex min-w-0 flex-col gap-4 lg:flex-2", className)}>
+    <section className={cn("flex min-w-0 flex-col gap-5", className)}>
       <Ghost name="watch-player" isLoading={isWatchQueueLoading}>
         {current ? (
           <YouTubePlayer
@@ -458,18 +456,11 @@ export default function WatchPlayer({ className }: { className?: string }) {
           <div
             className={cn(
               PLACEHOLDER,
-              "flex aspect-video w-full flex-col items-center justify-center gap-4 rounded-2xl p-4 text-center",
+              "flex aspect-video w-full flex-col items-center justify-center gap-3 rounded-2xl p-4 text-center",
             )}
           >
-            <span
-              className={cn(
-                ICON_TILE,
-                "size-14 rounded-2xl text-bonsai-leaf-light",
-              )}
-            >
-              <TvMinimalPlay className="size-6" />
-            </span>
-            <p className="text-sm font-medium text-neutral-400">
+            <TvMinimalPlay className="size-10" aria-hidden />
+            <p className="text-subheadline font-medium text-label-secondary">
               Füge ein Video hinzu, um zusammen zu schauen
             </p>
           </div>
@@ -481,27 +472,27 @@ export default function WatchPlayer({ className }: { className?: string }) {
             onOpenOnYouTube={openOnYouTube}
           />
         )}
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="min-w-0">
-            <p className="text-xs text-muted-foreground">
+            <p className="text-footnote font-medium text-label-secondary">
               {current
                 ? state?.paused
                   ? "Pausiert"
                   : "Läuft gerade"
                 : "Kein Video aktiv"}
             </p>
-            <h2 className="line-clamp-2 text-xl font-semibold lg:text-2xl">
+            <h2 className="line-clamp-2 text-title-3 font-semibold">
               {current?.title ?? "Kein Video"}
             </h2>
             {current && (
-              <p className="truncate text-sm font-medium text-muted-foreground">
+              <p className="truncate text-subheadline text-label-secondary">
                 {current.channel} · Gewünscht von {current.requestedBy}
               </p>
             )}
           </div>
           <Button
-            className={cn(buttonStyles, "shrink-0")}
-            variant="outline"
+            className="shrink-0"
+            variant="secondary"
             type="button"
             disabled={isSkippingVideo || !current}
             onClick={() => current && handleSkipVideo(current.id)}
@@ -576,24 +567,25 @@ function PlaybackHint({
   return (
     <div
       role="alert"
-      className="flex flex-col gap-3 rounded-xl border border-amber-500/40 bg-amber-500/10 p-4 sm:flex-row sm:items-start sm:justify-between"
+      className="flex flex-col gap-4 rounded-2xl bg-system-orange/12 p-4 sm:flex-row sm:items-start sm:justify-between"
     >
       <div className="flex min-w-0 gap-3">
-        <TriangleAlert className="mt-0.5 size-5 shrink-0 text-amber-500" />
+        <TriangleAlert
+          className="mt-0.5 size-5 shrink-0 text-system-orange"
+          aria-hidden
+        />
         <div className="min-w-0">
-          <p className="text-sm font-semibold">{title}</p>
-          <p className="text-sm text-muted-foreground">{description}</p>
+          <p className="text-subheadline font-semibold">{title}</p>
+          <p className="text-subheadline text-label-secondary">{description}</p>
           {issue !== "unavailable" && (
-            <details className="mt-2 text-sm">
-              <summary className="cursor-pointer font-medium text-bonsai-leaf-light">
+            <details className="mt-2 text-subheadline">
+              <summary className="-my-2 cursor-pointer rounded-md py-2 font-medium text-tint outline-none focus-visible:ring-4 focus-visible:ring-tint/40">
                 Drittanbieter-Cookies erlauben
               </summary>
-              <ul className="mt-2 flex flex-col gap-1 text-muted-foreground">
+              <ul className="mt-2 flex flex-col gap-1.5 text-label-secondary">
                 {COOKIE_STEPS.map(({ browser, step }) => (
                   <li key={browser}>
-                    <span className="font-medium text-foreground">
-                      {browser}:
-                    </span>{" "}
+                    <span className="font-semibold text-label">{browser}:</span>{" "}
                     {step}
                   </li>
                 ))}
@@ -607,20 +599,13 @@ function PlaybackHint({
         </div>
       </div>
       {issue !== "unavailable" && (
-        <div className="flex shrink-0 gap-2">
-          <Button
-            className={buttonStyles}
-            variant="outline"
-            size="sm"
-            type="button"
-            onClick={onRetry}
-          >
+        <div className="flex shrink-0 flex-wrap gap-2">
+          <Button variant="secondary" size="sm" type="button" onClick={onRetry}>
             <RotateCw />
             Erneut versuchen
           </Button>
           <Button
-            className={buttonStyles}
-            variant="outline"
+            variant="secondary"
             size="sm"
             type="button"
             onClick={onOpenOnYouTube}

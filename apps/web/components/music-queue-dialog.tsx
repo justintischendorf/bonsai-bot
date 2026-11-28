@@ -1,9 +1,8 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { Link2, ListMusic, ListPlus, Search } from "lucide-react";
+import { Link2, ListPlus, Search } from "lucide-react";
 import { useRef, useState } from "react";
 
 import {
-  FORM_DIALOG_CONTENT,
   FormDialogFooter,
   FormDialogHeader,
   IconField,
@@ -18,8 +17,6 @@ import {
 } from "@/components/ui/dialog";
 import { musicQueueQueryKey } from "@/hooks/use-music-queue";
 import { apiClient } from "@/lib/api-client";
-import { OUTLINE_BUTTON, PRIMARY_BUTTON } from "@/lib/styles";
-import { cn } from "@/lib/utils";
 
 import LoadingSpinner from "./loading-spinner";
 import { toast } from "./ui/toast";
@@ -76,20 +73,13 @@ export function MusicQueueDialog() {
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
       <DialogTrigger
         render={
-          <Button
-            className={cn(OUTLINE_BUTTON, "shrink-0")}
-            variant="outline"
-            type="button"
-          >
+          <Button variant="tinted" size="sm" type="button">
             <ListPlus />
             Song hinzufügen
           </Button>
         }
       />
-      <DialogContent
-        className={FORM_DIALOG_CONTENT}
-        initialFocus={firstFieldRef}
-      >
+      <DialogContent initialFocus={firstFieldRef}>
         <form
           className="grid gap-6"
           onSubmit={(e) => {
@@ -97,15 +87,11 @@ export function MusicQueueDialog() {
             handleSubmit();
           }}
         >
-          <FormDialogHeader
-            Icon={ListMusic}
-            eyebrow="Bonsai FM"
-            title="Song hinzufügen"
-          >
+          <FormDialogHeader title="Song hinzufügen">
             Gib den Namen oder den YouTube-Link des Songs an. Er wird hinten an
             die Warteschlange angehängt.
           </FormDialogHeader>
-          <div className="relative flex flex-col gap-4">
+          <div className="flex flex-col gap-4">
             <IconField
               id="song-title"
               ref={firstFieldRef}
@@ -134,20 +120,12 @@ export function MusicQueueDialog() {
           <FormDialogFooter>
             <DialogClose
               render={
-                <Button
-                  className={OUTLINE_BUTTON}
-                  variant="outline"
-                  type="button"
-                >
+                <Button variant="secondary" type="button">
                   Abbrechen
                 </Button>
               }
             />
-            <Button
-              className={PRIMARY_BUTTON}
-              type="submit"
-              disabled={isAddingSong}
-            >
+            <Button type="submit" disabled={isAddingSong}>
               {isAddingSong ? (
                 <LoadingSpinner message="Wird hinzugefügt..." />
               ) : (

@@ -1,23 +1,24 @@
-export const CARD =
-  "relative overflow-hidden rounded-3xl border border-white/5 bg-linear-to-b from-neutral-900 to-neutral-950 shadow-[inset_0_1px_0_0_rgb(255_255_255/0.06)]";
+// Gruppierte Fläche, wie eine "inset grouped" Liste unter iOS
+export const SURFACE = "rounded-3xl bg-surface";
 
-export const CARD_ROW =
-  "border-white/10 bg-black/40 transition-colors hover:border-white/20 hover:bg-white/3";
+// Zeile in einer gruppierten Fläche, mit Haarlinie zur vorherigen Zeile
+export const LIST_ROW =
+  "not-first:hairline-top flex min-h-11 items-center gap-3 px-4 py-2.5";
 
-export const ICON_BADGE =
-  "flex size-9 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/5 text-neutral-300";
-
+// Quadratische Kachel mit Symbol, wie die Symbole in den Einstellungen
 export const ICON_TILE =
-  "flex size-11 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-linear-to-b from-white/10 to-white/0 text-neutral-300 shadow-[inset_0_1px_0_0_rgb(255_255_255/0.08)]";
+  "flex size-8 shrink-0 items-center justify-center rounded-lg bg-tint text-on-tint [&_svg]:size-4.5";
 
-export const PILL =
-  "inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-medium text-neutral-300";
+// Kleine Kapsel für Status und Zähler
+export const CAPSULE =
+  "inline-flex min-h-7 items-center gap-1.5 rounded-full bg-fill-tertiary px-2.5 text-footnote font-medium text-label-secondary";
 
-export const PLACEHOLDER =
-  "border border-white/10 bg-[radial-gradient(ellipse_at_top,--theme(--color-bonsai-leaf/25%),transparent_70%)] bg-neutral-950";
+// Platzhalter, solange kein Cover oder Video da ist
+export const PLACEHOLDER = "bg-fill-tertiary text-label-tertiary";
 
-export const OUTLINE_BUTTON =
-  "rounded-full border-white/10 bg-white/5 hover:border-bonsai-leaf-light/60 hover:bg-bonsai-leaf/10 hover:text-bonsai-leaf-light dark:border-white/10 dark:bg-white/5 dark:hover:bg-bonsai-leaf/10";
+// Zeile in einer Warteschlange: Griff und Cover links, die Haarlinie zur
+// vorherigen Zeile beginnt wie unter iOS erst beim Text
+export const QUEUE_ROW = "group/row flex shrink-0 items-stretch gap-3 pl-2";
 
-export const PRIMARY_BUTTON =
-  "rounded-full border-transparent bg-bonsai-leaf-light font-semibold text-neutral-950 shadow-[0_0_24px_-6px_#4ade8099] hover:bg-bonsai-leaf hover:text-neutral-950 dark:border-transparent dark:bg-bonsai-leaf-light dark:hover:bg-bonsai-leaf";
+export const QUEUE_ROW_CONTENT =
+  "flex min-h-16 min-w-0 flex-1 items-center gap-1 py-2.5 pr-2 group-not-first/row:hairline-top";

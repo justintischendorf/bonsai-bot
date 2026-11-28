@@ -26,7 +26,7 @@ export default function GameCover({
       role="img"
       aria-label={label}
       className={cn(
-        "relative flex aspect-616/353 shrink-0 items-center justify-center overflow-hidden bg-muted",
+        "relative flex aspect-616/353 shrink-0 items-center justify-center overflow-hidden bg-fill-tertiary",
         className,
       )}
     >
@@ -41,7 +41,7 @@ export default function GameCover({
           onError={() => setFailedUrl(imageUrl)}
         />
       ) : (
-        <Gamepad2 className={cn("text-muted-foreground", iconClassName)} />
+        <Gamepad2 className={cn("text-label-tertiary", iconClassName)} />
       )}
     </div>
   );

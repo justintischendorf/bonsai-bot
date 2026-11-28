@@ -3,6 +3,14 @@ import { cn } from "@/lib/utils";
 
 import { MemberAvatar } from "./member-avatar";
 
+const joinedFormat = new Intl.DateTimeFormat("de-DE", {
+  day: "2-digit",
+  month: "2-digit",
+  year: "numeric",
+});
+
+// Zeile in der Mitgliederliste. Die Haarlinie trennt sie von der Zeile
+// darüber, in zwei Spalten fehlt sie in der ersten Zeile beider Spalten.
 export default function MemberCard({
   member,
   className,
@@ -13,20 +21,21 @@ export default function MemberCard({
   return (
     <article
       className={cn(
-        "flex w-full items-center gap-3 rounded-xl border border-accent p-3",
+        "flex w-full min-w-0 items-center gap-3 py-2.5 not-first:hairline-top sm:nth-2:before:hidden",
         className,
       )}
     >
       <MemberAvatar member={member} />
       <div className="min-w-0 flex-1">
         <div className="flex items-baseline justify-between gap-2">
-          <h2 className="max-w-3/5 shrink-0 truncate text-sm font-semibold">
+          <h4 className="min-w-0 shrink truncate text-subheadline font-semibold">
             {member.name}
-          </h2>
+          </h4>
           <span
-            className={`truncate text-xs font-medium ${
-              member.online ? "text-bonsai-leaf-light" : "text-muted-foreground"
-            }`}
+            className={cn(
+              "max-w-1/2 shrink-0 truncate text-footnote font-medium",
+              member.online ? "text-tint" : "text-label-secondary",
+            )}
           >
             {member.game
               ? `Spielt ${member.game}`
@@ -35,16 +44,9 @@ export default function MemberCard({
                 : "Offline"}
           </span>
         </div>
-        <p className="truncate text-xs text-muted-foreground">
-          @{member.username}
-        </p>
-        <p className="mt-1 text-xs text-muted-foreground">
-          Dabei seit{" "}
-          {new Date(member.joinedAt).toLocaleDateString("de-DE", {
-            day: "2-digit",
-            month: "2-digit",
-            year: "numeric",
-          })}
+        <p className="truncate text-footnote text-label-secondary">
+          @{member.username} · Dabei seit{" "}
+          {joinedFormat.format(new Date(member.joinedAt))}
         </p>
       </div>
     </article>

@@ -4,12 +4,9 @@ import { useGSAP } from "@gsap/react";
 import { Ghost } from "ghostlyjs";
 import gsap from "gsap";
 import {
-  ArrowUpRight,
+  ChevronRight,
   Gamepad2,
   type LucideIcon,
-  Radio,
-  TvMinimalPlay,
-  UserRound,
   Users,
   Wifi,
 } from "lucide-react";
@@ -19,7 +16,7 @@ import { type ReactNode, useRef } from "react";
 
 import bonsaiBotTitle from "@/assets/logos/bonsai-bot-title.svg";
 import { BonsaiLogo } from "@/components/bonsai-logo";
-import { Divider, LiveDot, SectionHeading } from "@/components/decor";
+import { LiveDot, SectionHeading } from "@/components/decor";
 import MemberCard from "@/components/member-card";
 import NowPlaying from "@/components/now-playing";
 import NowWatching from "@/components/now-watching";
@@ -36,22 +33,20 @@ import { useMediaQuery } from "@/hooks/use-media-query";
 import { useMusicQueue } from "@/hooks/use-music-queue";
 import { useWatchLive, useWatchQueue } from "@/hooks/use-watch-queue";
 import { useWishlist } from "@/hooks/use-wishlist";
-import { CARD, CARD_ROW, ICON_BADGE, ICON_TILE, PILL } from "@/lib/styles";
+import { SECTIONS } from "@/lib/sections";
+import { CAPSULE, ICON_TILE, SURFACE } from "@/lib/styles";
 import { cn } from "@/lib/utils";
 
 gsap.registerPlugin(useGSAP);
 
 const MAX_VISIBLE_MEMBERS = 10;
 const MAX_VISIBLE_MEMBERS_MOBILE = 4;
+const MAX_VISIBLE_MEMBERS_DESKTOP = 16;
 const MAX_STACKED_AVATARS = 5;
 const MAX_TOP_GAMES = 3;
 
-const LIVE_CARD_CLASS =
-  "sm:w-auto sm:flex-1 lg:w-auto border-white/10 bg-neutral-950/80 backdrop-blur-sm";
-
 function StatCard({
   label,
-  caption,
   value,
   Icon,
   isLoading,
@@ -59,7 +54,6 @@ function StatCard({
   children,
 }: {
   label: string;
-  caption: string;
   value: number;
   Icon: LucideIcon;
   isLoading: boolean;
@@ -69,41 +63,32 @@ function StatCard({
   return (
     <div
       className={cn(
-        CARD,
-        "flex flex-col justify-between gap-2 rounded-2xl p-4 sm:gap-5 sm:rounded-3xl sm:p-6",
+        SURFACE,
+        "flex min-w-0 flex-col justify-between gap-3 p-4 sm:min-h-40 sm:gap-5 sm:p-5",
       )}
     >
-      <div className="flex items-start justify-between gap-4">
-        <div className="flex min-w-0 flex-col gap-1">
-          <dt className="truncate text-xs font-medium text-neutral-400 sm:text-base sm:font-bold sm:text-white">
-            {label}
-          </dt>
-          <span className="text-sm text-neutral-400 max-sm:hidden">
-            {caption}
-          </span>
-        </div>
-        <span className={cn(ICON_BADGE, "max-sm:hidden")}>
-          <Icon className="size-4" />
-        </span>
-      </div>
+      <dt className="flex min-w-0 items-center gap-1.5 text-footnote font-semibold text-label-secondary">
+        <Icon className="size-4 shrink-0 max-sm:hidden" aria-hidden />
+        <span className="truncate">{label}</span>
+      </dt>
       <dd className="flex items-end justify-between gap-4">
         <Ghost name="discord-server-stat" isLoading={isLoading}>
           <span
             className={cn(
-              "text-3xl leading-none font-semibold tracking-tighter tabular-nums sm:text-5xl",
-              highlight ? "text-bonsai-leaf-light" : "text-white",
+              "text-title-1 font-bold tabular-nums sm:text-large-title",
+              highlight && "text-tint",
             )}
           >
             {value}
           </span>
         </Ghost>
-        {!isLoading && <div className="max-sm:hidden">{children}</div>}
+        {!isLoading && <div className="min-w-0 max-sm:hidden">{children}</div>}
       </dd>
     </div>
   );
 }
 
-function PageCard({
+function SectionRow({
   href,
   title,
   description,
@@ -119,36 +104,41 @@ function PageCard({
   Icon: LucideIcon;
 }) {
   return (
-    <Link
-      href={href}
-      className="group relative flex items-center gap-4 p-4 transition-colors hover:bg-white/3 md:flex-col md:items-start md:gap-0 md:p-8"
-    >
-      <span
-        className={cn(
-          ICON_TILE,
-          "transition-colors group-hover:text-bonsai-leaf-light md:mb-5",
-        )}
+    <li className="group/row flex">
+      <Link
+        href={href}
+        className="flex flex-1 items-center gap-3 pl-4 outline-none hover:bg-fill-quaternary focus-visible:bg-fill-quaternary active:bg-fill-tertiary"
       >
-        <Icon className="size-5" />
-      </span>
-      <div className="flex min-w-0 flex-1 flex-col gap-1.5 md:w-full md:gap-2">
-        <h3 className="font-bold text-neutral-100 md:text-lg">{title}</h3>
-        <p className="text-sm text-neutral-400 max-md:hidden">{description}</p>
-        <div className="md:mt-4">
+        <span className={ICON_TILE}>
+          <Icon aria-hidden />
+        </span>
+        <div className="flex min-h-16 min-w-0 flex-1 items-center gap-3 py-3 pr-4 group-not-first/row:hairline-top">
+          <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+            <h3 className="text-body font-medium">{title}</h3>
+            <p className="truncate text-footnote text-label-secondary">
+              {description}
+            </p>
+          </div>
           <Ghost name="dashboard-page-status" isLoading={status === null}>
-            <span className={cn(PILL, "max-w-full")}>
+            <span className={cn(CAPSULE, "max-w-[45%] shrink-0 max-sm:hidden")}>
               {isActive ? (
                 <LiveDot />
               ) : (
-                <span className="size-2 shrink-0 rounded-full bg-neutral-600" />
+                <span
+                  aria-hidden
+                  className="size-2 shrink-0 rounded-full bg-label-tertiary"
+                />
               )}
               <span className="min-w-0 truncate">{status}</span>
             </span>
           </Ghost>
+          <ChevronRight
+            className="size-5 shrink-0 text-label-tertiary"
+            aria-hidden
+          />
         </div>
-      </div>
-      <ArrowUpRight className="size-5 shrink-0 text-neutral-600 transition-colors group-hover:text-bonsai-leaf-light md:absolute md:top-8 md:right-8" />
-    </Link>
+      </Link>
+    </li>
   );
 }
 
@@ -171,11 +161,14 @@ export default function DashboardPage() {
     (a, b) => Number(b.online) - Number(a.online),
   );
   const isMobile = useMediaQuery("(max-width: 639px)");
+  // Ab lg füllt die Liste die Höhe der Statistik-Kacheln und scrollt nur,
+  // wenn mehr Mitglieder da sind, als hineinpassen
+  const isDesktop = useMediaQuery("(min-width: 1024px)");
   const maxVisibleMembers = isMobile
     ? MAX_VISIBLE_MEMBERS_MOBILE
     : MAX_VISIBLE_MEMBERS;
   const memberListRef = useLimitVisibleItems(
-    maxVisibleMembers,
+    isDesktop ? Number.POSITIVE_INFINITY : maxVisibleMembers,
     serverMembers?.length ?? 0,
   );
 
@@ -207,72 +200,73 @@ export default function DashboardPage() {
   const music = musicResponse?.data?.server;
   const watch = watchResponse?.data?.server;
 
-  const pages = [
-    {
-      href: "/wishlist",
-      title: "Wunschliste",
+  const details: Record<
+    string,
+    { description: string; status: string | null; isActive: boolean }
+  > = {
+    "/wishlist": {
       description: "Spiele sammeln und Preise vergleichen",
-      Icon: Gamepad2,
       isActive: false,
       status:
         wishlistCount === undefined
           ? null
           : `${wishlistCount} ${wishlistCount === 1 ? "Spiel" : "Spiele"} gesammelt`,
     },
-    {
-      href: "/bonsai-fm",
-      title: "Bonsai FM",
+    "/bonsai-fm": {
       description: "Jam starten und Musik hören",
-      Icon: Radio,
       isActive: !!music?.current && !music.paused,
       status: playbackStatus(music, "Gerade ist es still"),
     },
-    {
-      href: "/bonsai-watch",
-      title: "Bonsai Watch",
-      description: "Youtube Videos zusammen schauen",
-      Icon: TvMinimalPlay,
+    "/bonsai-watch": {
+      description: "YouTube Videos zusammen schauen",
       isActive: !!watch?.current && !watch.paused,
       status: playbackStatus(watch, "Gerade läuft nichts"),
     },
-  ];
+  };
+  const pages = SECTIONS.filter(({ href }) => href in details).map(
+    (section) => ({ ...section, ...details[section.href] }),
+  );
 
   const pageRef = useRef<HTMLDivElement>(null);
 
   useGSAP(
     () => {
-      gsap.fromTo(
-        "#heading",
-        { y: 0 },
-        {
-          y: -10,
-          duration: 1.5,
-          ease: "sine.inOut",
-          repeat: -1,
-          yoyo: true,
-        },
-      );
+      const media = gsap.matchMedia();
+      media.add("(prefers-reduced-motion: no-preference)", () => {
+        gsap.fromTo(
+          "#heading",
+          { y: 0 },
+          {
+            y: -8,
+            duration: 2,
+            ease: "sine.inOut",
+            repeat: -1,
+            yoyo: true,
+          },
+        );
+      });
+      return () => media.revert();
     },
     { scope: pageRef },
   );
 
   return (
-    <div ref={pageRef} className="flex flex-col gap-10 lg:gap-16">
-      <section className="flex flex-col gap-4 px-4 sm:px-8 xl:px-20">
+    <div ref={pageRef} className="flex flex-col gap-10 md:gap-12">
+      <section className="flex flex-col gap-4">
         <div
           className={cn(
-            CARD,
-            "isolate flex min-h-36 items-center p-6 sm:min-h-52 sm:p-10",
+            SURFACE,
+            "relative isolate flex min-h-36 items-center overflow-hidden p-6 sm:min-h-52 sm:p-10",
           )}
         >
           <div
             aria-hidden
-            className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_45%_90%_at_85%_70%,--theme(--color-bonsai-leaf/22%),transparent)]"
+            className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_45%_90%_at_85%_70%,--theme(--color-bonsai-leaf/18%),transparent)]"
           />
           <h1 className="w-3/5 max-w-md">
             <Image
               loading="eager"
-              className="h-auto w-full drop-shadow-[0_12px_30px_#00000080]"
+              className="h-auto w-full"
               src={bonsaiBotTitle}
               alt="Bonsai Bot"
               width={448}
@@ -281,39 +275,34 @@ export default function DashboardPage() {
           <div
             id="heading"
             aria-hidden
-            className="absolute right-2 bottom-2 sm:right-10 sm:bottom-4 lg:right-24"
+            className="absolute right-3 bottom-3 sm:right-10 sm:bottom-5 lg:right-24"
           >
-            <BonsaiLogo className="size-28 -rotate-12 drop-shadow-[0_0_40px_#4ade8050] sm:size-44" />
+            <BonsaiLogo className="size-26 -rotate-12 sm:size-40" />
           </div>
         </div>
 
         {(music?.current || watch?.current) && (
           <div className="flex flex-col gap-3 sm:flex-row">
-            <NowPlaying href="/bonsai-fm" className={LIVE_CARD_CLASS} />
-            <NowWatching href="/bonsai-watch" className={LIVE_CARD_CLASS} />
+            <NowPlaying href="/bonsai-fm" className="sm:flex-1" />
+            <NowWatching href="/bonsai-watch" className="sm:flex-1" />
           </div>
         )}
       </section>
 
       <section
         aria-labelledby="community-heading"
-        className="flex flex-col gap-5 px-4 sm:gap-8 sm:px-8 xl:px-20"
+        className="flex flex-col gap-4"
       >
-        <SectionHeading
-          id="community-heading"
-          eyebrow="Community"
-          title="Wer ist gerade da?"
-        />
+        <SectionHeading id="community-heading" title="Wer ist gerade da?" />
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
-          <dl className="grid grid-cols-3 gap-2 sm:gap-4 lg:grid-cols-1 lg:grid-rows-3">
+          <dl className="grid grid-cols-3 gap-3 sm:gap-4 lg:grid-cols-1 lg:grid-rows-3">
             <StatCard
               label="Mitglieder"
-              caption="Auf dem Server"
               value={memberCount}
               Icon={Users}
               isLoading={isDiscordServerMembersLoading}
             >
-              <AvatarGroup className="*:data-[slot=avatar]:ring-neutral-950">
+              <AvatarGroup>
                 {stackedMembers.map((member) => (
                   <Avatar key={member.id}>
                     <AvatarImage src={member.avatarUrl} alt={member.name} />
@@ -323,7 +312,7 @@ export default function DashboardPage() {
                   </Avatar>
                 ))}
                 {memberCount > stackedMembers.length && (
-                  <AvatarGroupCount className="bg-neutral-800 text-xs text-neutral-300 ring-neutral-950">
+                  <AvatarGroupCount>
                     +{memberCount - stackedMembers.length}
                   </AvatarGroupCount>
                 )}
@@ -331,14 +320,13 @@ export default function DashboardPage() {
             </StatCard>
             <StatCard
               label="Online"
-              caption="Gerade aktiv"
               value={onlineCount}
               Icon={Wifi}
               isLoading={isDiscordServerMembersLoading}
               highlight
             >
-              <div className="flex w-28 flex-col items-end gap-2">
-                <span className="text-xs font-medium text-neutral-400 tabular-nums">
+              <div className="flex w-28 flex-col items-end gap-1.5">
+                <span className="text-footnote font-medium text-label-secondary tabular-nums">
                   {onlinePercent} %
                 </span>
                 <div
@@ -347,10 +335,10 @@ export default function DashboardPage() {
                   aria-valuenow={onlinePercent}
                   aria-valuemin={0}
                   aria-valuemax={100}
-                  className="h-1.5 w-full overflow-hidden rounded-full bg-white/10"
+                  className="h-1 w-full overflow-hidden rounded-full bg-fill"
                 >
                   <div
-                    className="h-full rounded-full bg-linear-to-r from-bonsai-leaf to-bonsai-leaf-light shadow-[0_0_12px_#4ade80aa] transition-[width] duration-700"
+                    className="h-full rounded-full bg-tint transition-[width] duration-700 motion-reduce:transition-none"
                     style={{ width: `${onlinePercent}%` }}
                   />
                 </div>
@@ -358,7 +346,6 @@ export default function DashboardPage() {
             </StatCard>
             <StatCard
               label="Im Spiel"
-              caption="Zocken gerade"
               value={playingCount}
               Icon={Gamepad2}
               isLoading={isDiscordServerMembersLoading}
@@ -368,10 +355,13 @@ export default function DashboardPage() {
                   {topGames.map(({ game, count }) => (
                     <li
                       key={game}
-                      className="flex max-w-full items-center gap-1.5 rounded-full border border-white/10 bg-white/5 py-0.5 pr-1 pl-2.5 text-xs text-neutral-300"
+                      className={cn(
+                        CAPSULE,
+                        "min-h-6 max-w-full pr-1 text-caption-1",
+                      )}
                     >
                       <span className="truncate">{game}</span>
-                      <span className="rounded-full bg-white/10 px-1.5 font-medium text-white tabular-nums">
+                      <span className="rounded-full bg-fill-secondary px-1.5 font-semibold text-label tabular-nums">
                         {count}
                       </span>
                     </li>
@@ -381,19 +371,19 @@ export default function DashboardPage() {
             </StatCard>
           </dl>
 
-          <div className={cn(CARD, "flex min-w-0 flex-col gap-4 p-4 sm:p-6")}>
-            <div className="flex items-center justify-between gap-4">
-              <div className="flex items-center gap-3">
-                <span className={ICON_BADGE}>
-                  <UserRound className="size-4" />
-                </span>
-                <h3 className="font-bold text-white">Mitglieder</h3>
-              </div>
+          <div
+            className={cn(
+              SURFACE,
+              "flex min-w-0 flex-col overflow-hidden lg:h-0 lg:min-h-full",
+            )}
+          >
+            <div className="flex min-h-13 items-center justify-between gap-4 px-4 pt-2">
+              <h3 className="text-headline font-semibold">Mitglieder</h3>
               <Ghost
                 name="discord-server-member-count"
                 isLoading={isDiscordServerMembersLoading}
               >
-                <span className={cn(PILL, "tabular-nums")}>
+                <span className={cn(CAPSULE, "tabular-nums")}>
                   <LiveDot />
                   {onlineCount} von {memberCount} online
                 </span>
@@ -401,19 +391,17 @@ export default function DashboardPage() {
             </div>
             <div
               ref={memberListRef}
-              className="grid w-full grid-cols-1 gap-2 overflow-y-auto sm:grid-cols-2"
+              className="grid min-h-0 w-full flex-1 auto-rows-min grid-cols-1 gap-x-6 overflow-y-auto overscroll-contain px-4 pb-1 sm:grid-cols-2"
             >
               <Ghost
                 name="discord-server-members"
                 isLoading={isDiscordServerMembersLoading}
-                count={maxVisibleMembers}
+                count={
+                  isDesktop ? MAX_VISIBLE_MEMBERS_DESKTOP : maxVisibleMembers
+                }
               >
                 {serverMembers?.map((member) => (
-                  <MemberCard
-                    member={member}
-                    key={member.id}
-                    className={CARD_ROW}
-                  />
+                  <MemberCard member={member} key={member.id} />
                 ))}
               </Ghost>
             </div>
@@ -421,27 +409,13 @@ export default function DashboardPage() {
         </div>
       </section>
 
-      <Divider className="mx-4 sm:mx-8 xl:mx-20" />
-
-      <nav
-        aria-labelledby="pages-heading"
-        className="flex flex-col gap-5 px-4 sm:gap-8 sm:px-8 xl:px-20"
-      >
-        <SectionHeading
-          id="pages-heading"
-          eyebrow="Bereiche"
-          title="Alles an einem Ort"
-        />
-        <div
-          className={cn(
-            CARD,
-            "grid grid-cols-1 divide-y divide-white/10 md:grid-cols-3 md:divide-x md:divide-y-0",
-          )}
-        >
+      <nav aria-labelledby="pages-heading" className="flex flex-col gap-4">
+        <SectionHeading id="pages-heading" title="Alles an einem Ort" />
+        <ul className={cn(SURFACE, "flex flex-col overflow-hidden")}>
           {pages.map((page) => (
-            <PageCard key={page.href} {...page} />
+            <SectionRow key={page.href} {...page} />
           ))}
-        </div>
+        </ul>
       </nav>
     </div>
   );
